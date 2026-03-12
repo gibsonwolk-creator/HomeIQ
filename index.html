@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeIQ — Know Your Home. Lower Your Bill.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0D1F2D;
+  --navy-mid: #1A3A52;
+  --blue: #1E6B9E;
+  --sky: #4AADDC;
+  --sky-light: #A8D8F0;
+  --sky-pale: #D6EEF8;
+  --cream: #F5F0E8;
+  --warm: #E8DFD0;
+  --orange: #E07B39;
+  --orange-light: #F4A96A;
+  --orange-pale: #FAE5D3;
+  --green: #1E6B3C;
+  --green-light: #D6F0E0;
+  --white: #FDFCFA;
+  --text-dark: #0D1F2D;
+  --text-mid: #3A5568;
+  --text-light: #7A95A8;
+  --gray: #7A95A8;
+  --dark: #1A2E3D;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.4;
+}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 48px;
+  background: linear-gradient(to bottom, rgba(13,31,45,0.97), transparent);
+  transition: background 0.3s;
+}
+nav.scrolled { background: rgba(13,31,45,0.97); }
+.logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; letter-spacing: -0.02em; color: var(--white); text-decoration: none; }
+.logo span { color: var(--sky); }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a { color: var(--sky-light); text-decoration: none; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta { background: var(--orange); color: var(--white) !important; padding: 10px 22px; border-radius: 6px; text-transform: none !important; font-weight: 600 !important; font-size: 0.9rem !important; letter-spacing: 0 !important; transition: background 0.2s !important; }
+.nav-cta:hover { background: var(--orange-light) !important; }
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 48px 80px; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(30,107,158,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(74,173,220,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(224,123,57,0.08) 0%, transparent 50%);
+}
+.heat-lines { position: absolute; right: 0; top: 0; bottom: 0; width: 55%; overflow: hidden; opacity: 0.15; }
+.heat-line { position: absolute; height: 1px; background: linear-gradient(to right, transparent, var(--sky), transparent); animation: shimmer 4s ease-in-out infinite; }
+@keyframes shimmer { 0%, 100% { transform: scaleX(0.3) translateX(-30%); opacity: 0; } 50% { transform: scaleX(1) translateX(0); opacity: 1; } }
+
+.hero-content { position: relative; z-index: 2; max-width: 680px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(74,173,220,0.12); border: 1px solid rgba(74,173,220,0.3);
+  border-radius: 100px; padding: 6px 16px; font-size: 0.8rem; font-weight: 500;
+  color: var(--sky); letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 32px; animation: fadeUp 0.6s ease both;
+}
+.badge-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; animation: pulse 2s ease infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.4); } }
+
+h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; margin-bottom: 28px; animation: fadeUp 0.6s 0.1s ease both; }
+h1 em { font-style: normal; color: var(--sky); position: relative; }
+h1 em::after { content: ''; position: absolute; bottom: 4px; left: 0; right: 0; height: 3px; background: linear-gradient(to right, var(--sky), var(--orange)); border-radius: 2px; }
+
+.hero-sub { font-size: 1.15rem; font-weight: 300; line-height: 1.7; color: var(--sky-light); max-width: 520px; margin-bottom: 48px; animation: fadeUp 0.6s 0.2s ease both; }
+.hero-sub strong { color: var(--white); font-weight: 500; }
+
+.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+.btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--orange); color: var(--white); text-decoration: none; font-weight: 600; font-size: 1rem; padding: 16px 32px; border-radius: 6px; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; letter-spacing: -0.01em; }
+.btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); }
+.btn-secondary { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--sky-light); text-decoration: none; font-weight: 500; font-size: 1rem; padding: 16px 32px; border-radius: 6px; border: 1px solid rgba(74,173,220,0.3); cursor: pointer; transition: all 0.2s; }
+.btn-secondary:hover { border-color: var(--sky); color: var(--white); background: rgba(74,173,220,0.08); }
+
+.stats-strip { position: relative; z-index: 2; display: flex; gap: 0; margin-top: 80px; border-top: 1px solid rgba(74,173,220,0.15); padding-top: 40px; animation: fadeUp 0.6s 0.4s ease both; }
+.stat { flex: 1; padding-right: 40px; }
+.stat + .stat { padding-left: 40px; border-left: 1px solid rgba(74,173,220,0.15); }
+.stat-number { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 6px; }
+.stat-number span { color: var(--sky); }
+.stat-label { font-size: 0.82rem; color: var(--text-light); line-height: 1.4; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ══════════════════════════════════════
+   MISSION
+══════════════════════════════════════ */
+.mission { position: relative; background: var(--cream); color: var(--text-dark); padding: 100px 48px; overflow: hidden; }
+.mission::before { content: ''; position: absolute; top: -2px; left: 0; right: 0; height: 80px; background: linear-gradient(to bottom, var(--navy), transparent); z-index: 1; }
+.mission-inner { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.mission-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 24px; color: var(--navy); }
+.mission-text h2 em { font-style: normal; color: var(--blue); }
+.mission-text p { font-size: 1.05rem; line-height: 1.75; color: var(--text-mid); margin-bottom: 20px; }
+.mission-cards { display: flex; flex-direction: column; gap: 16px; }
+.mission-card { background: var(--white); border-radius: 12px; padding: 24px 28px; border-left: 4px solid var(--sky); box-shadow: 0 2px 12px rgba(13,31,45,0.06); }
+.mission-card.orange { border-left-color: var(--orange); }
+.mission-card.navy { border-left-color: var(--navy); }
+.mission-card-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 6px; }
+.mission-card-value { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+.mission-card-desc { font-size: 0.875rem; color: var(--text-mid); line-height: 1.5; }
+
+/* ══════════════════════════════════════
+   HOW IT WORKS
+══════════════════════════════════════ */
+.how { background: var(--warm); color: var(--text-dark); padding: 100px 48px; }
+.how-inner { max-width: 1100px; margin: 0 auto; }
+.how h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 64px; text-align: center; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; position: relative; }
+.steps::before { content: ''; position: absolute; top: 28px; left: calc(16.67% + 28px); right: calc(16.67% + 28px); height: 2px; background: linear-gradient(to right, var(--sky), var(--orange)); opacity: 0.3; }
+.step { text-align: center; }
+.step-num { width: 56px; height: 56px; background: var(--navy); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin: 0 auto 20px; position: relative; z-index: 2; }
+.step h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.step p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.65; }
+
+/* ══════════════════════════════════════
+   REPORT ENGINE SECTION
+══════════════════════════════════════ */
+#engine-section {
+  background: var(--navy);
+  padding: 80px 48px 100px;
+  position: relative;
+  overflow: hidden;
+}
+#engine-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 50%, rgba(30,107,158,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 90% 20%, rgba(224,123,57,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+.engine-header { text-align: center; margin-bottom: 48px; position: relative; z-index: 2; }
+.section-eyebrow { display: inline-block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sky); margin-bottom: 14px; }
+.engine-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px; }
+.engine-header p { font-size: 1rem; color: var(--sky-light); max-width: 500px; margin: 0 auto; line-height: 1.65; }
+
+/* ══════════════════════════════════════
+   WIZARD
+══════════════════════════════════════ */
+.wizard { max-width: 780px; margin: 0 auto; position: relative; z-index: 2; }
+
+.progress-wrap { margin-bottom: 36px; }
+.progress-bar { display: flex; align-items: center; justify-content: center; gap: 0; }
+.step-dot { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 600; color: var(--text-light); transition: all 0.3s; position: relative; z-index: 2; }
+.step-dot.active { background: var(--blue); color: white; box-shadow: 0 0 0 4px rgba(30,107,158,0.3); }
+.step-dot.done { background: var(--green); color: white; }
+.step-line { flex: 1; height: 2px; background: rgba(255,255,255,0.1); max-width: 80px; transition: background 0.3s; }
+.step-line.done { background: var(--green); }
+.step-labels { display: flex; justify-content: center; gap: 48px; margin-top: 8px; }
+.step-label { font-size: 0.72rem; color: var(--text-light); text-align: center; }
+
+/* Wizard cards */
+.wcard { background: rgba(255,255,255,0.04); border: 1px solid rgba(74,173,220,0.15); border-radius: 16px; padding: 40px; backdrop-filter: blur(10px); margin-bottom: 20px; }
+.wcard h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.wcard .subtitle { color: var(--sky-light); font-size: 0.9rem; margin-bottom: 28px; line-height: 1.55; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+.form-group.full { grid-column: 1/-1; }
+.form-group label { font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--sky-light); }
+.form-group input, .form-group select {
+  padding: 13px 15px; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(74,173,220,0.2);
+  border-radius: 8px; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+  transition: border-color 0.2s, background 0.2s; outline: none; width: 100%;
+}
+.form-group input::placeholder { color: rgba(255,255,255,0.25); }
+.form-group input:focus, .form-group select:focus { border-color: var(--sky); background: rgba(74,173,220,0.08); }
+.form-group select option { background: var(--navy-mid); color: var(--white); }
+
+.range-wrap { display: flex; flex-direction: column; gap: 6px; }
+.range-val { font-size: 1.3rem; font-weight: 700; color: var(--sky); font-family: 'Playfair Display', serif; }
+input[type=range] { -webkit-appearance: none; height: 5px; background: rgba(74,173,220,0.2); border-radius: 3px; border: none; padding: 0; width: 100%; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; background: var(--sky); border-radius: 50%; cursor: pointer; box-shadow: 0 0 0 4px rgba(74,173,220,0.2); }
+
+.cb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.cb-item { display: flex; align-items: center; gap: 9px; padding: 11px 13px; background: rgba(255,255,255,0.04); border: 1.5px solid rgba(74,173,220,0.15); border-radius: 8px; cursor: pointer; transition: all 0.15s; }
+.cb-item:hover { border-color: rgba(74,173,220,0.4); background: rgba(74,173,220,0.08); }
+.cb-item input[type=checkbox] { width: 15px; height: 15px; accent-color: var(--sky); padding: 0; border: none; flex-shrink: 0; }
+.cb-item span { font-size: 0.875rem; color: var(--sky-light); }
+
+.btn-row { display: flex; gap: 12px; margin-top: 28px; justify-content: flex-end; }
+.btn-back { padding: 12px 26px; background: transparent; border: 1.5px solid rgba(74,173,220,0.25); border-radius: 8px; color: var(--text-light); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+.btn-back:hover { border-color: var(--sky); color: var(--white); }
+.btn-next-w { padding: 13px 32px; background: var(--blue); border: none; border-radius: 8px; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-next-w:hover { background: var(--sky); }
+.btn-generate { padding: 14px 36px; background: var(--orange); border: none; border-radius: 8px; color: white; font-family: 'DM Sans', sans-serif; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-generate:hover { background: var(--orange-light); }
+
+.step-panel { display: none; }
+.step-panel.active { display: block; }
+
+/* Loading */
+.loading { text-align: center; padding: 60px 20px; display: none; }
+.loading.show { display: block; }
+.spinner { width: 48px; height: 48px; border: 4px solid rgba(74,173,220,0.2); border-top-color: var(--sky); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading p { color: var(--text-light); font-size: 0.95rem; }
+
+/* ══════════════════════════════════════
+   REPORT
+══════════════════════════════════════ */
+#report { display: none; }
+
+.report-header { background: linear-gradient(135deg, var(--navy-mid), var(--navy)); border: 1px solid rgba(74,173,220,0.2); border-radius: 16px; padding: 36px; color: white; margin-bottom: 20px; position: relative; overflow: hidden; }
+.report-header::before { content: ''; position: absolute; top: -40px; right: -40px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(74,173,220,0.15), transparent 70%); }
+.report-header h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; margin-bottom: 6px; }
+.report-header p { color: var(--sky-light); font-size: 0.875rem; }
+
+.score-bar { display: flex; gap: 20px; margin-top: 24px; flex-wrap: wrap; }
+.score-item { flex: 1; min-width: 110px; }
+.score-label-r { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+.score-value { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: white; }
+.score-value.orange { color: var(--orange-light); }
+.score-value.sky { color: var(--sky); }
+.score-value.green { color: #5CDB95; }
+
+.iq-score-wrap { text-align: center; padding: 28px; background: rgba(255,255,255,0.04); border: 1px solid rgba(74,173,220,0.15); border-radius: 16px; margin-bottom: 20px; }
+.iq-score-ring { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.iq-score-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; line-height: 1; }
+.iq-score-sublabel { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.iq-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--white); margin-bottom: 4px; }
+.iq-sub { font-size: 0.85rem; color: var(--text-light); max-width: 460px; margin: 0 auto; line-height: 1.5; }
+
+.context-box { background: rgba(74,173,220,0.08); border-left: 4px solid var(--sky); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; font-size: 0.875rem; color: var(--sky-light); line-height: 1.7; }
+.context-box strong { color: var(--white); }
+
+/* Tier sections */
+.tier-section { margin-bottom: 20px; }
+.tier-header { display: flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 10px 10px 0 0; }
+.tier-header.t1 { background: linear-gradient(135deg, var(--navy-mid), #0f2a3d); border: 1px solid rgba(74,173,220,0.2); border-bottom: none; }
+.tier-header.t2 { background: linear-gradient(135deg, var(--blue), #1a5d8a); border: 1px solid rgba(74,173,220,0.2); border-bottom: none; }
+.tier-header.t3 { background: linear-gradient(135deg, var(--green), #155a31); border: 1px solid rgba(74,173,220,0.15); border-bottom: none; }
+.tier-badge { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.5); }
+.tier-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: white; }
+
+.rec-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(74,173,220,0.12); border-top: none; padding: 20px; transition: background 0.2s; }
+.rec-card:last-child { border-radius: 0 0 10px 10px; }
+.rec-card:hover { background: rgba(74,173,220,0.05); }
+.rec-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+.rec-rank { width: 28px; height: 28px; border-radius: 50%; background: rgba(74,173,220,0.15); color: var(--sky); font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.rec-name { font-weight: 600; font-size: 1rem; color: var(--white); flex: 1; }
+.rec-savings { text-align: right; flex-shrink: 0; }
+.rec-savings-val { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: #5CDB95; }
+.rec-savings-label { font-size: 0.7rem; color: var(--text-light); }
+.rec-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.rec-pill { font-size: 0.72rem; font-weight: 500; padding: 3px 10px; border-radius: 100px; }
+.pill-cost { background: rgba(224,123,57,0.15); color: var(--orange-light); }
+.pill-payback { background: rgba(74,173,220,0.15); color: var(--sky); }
+.pill-rebate { background: rgba(30,107,60,0.2); color: #5CDB95; }
+.pill-roi { background: rgba(139,92,246,0.15); color: #C4B5FD; }
+.rec-why { font-size: 0.875rem; color: var(--text-light); line-height: 1.65; }
+.rec-why strong { color: var(--sky-light); }
+
+/* Rebate section */
+.rebate-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(74,173,220,0.15); border-radius: 16px; padding: 28px 32px; margin-bottom: 20px; }
+.rebate-card h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--white); margin-bottom: 6px; }
+.rebate-card .sub { font-size: 0.875rem; color: var(--text-light); margin-bottom: 18px; }
+
+.next-step-card { background: linear-gradient(135deg, var(--blue), var(--navy-mid)); border: 1px solid rgba(74,173,220,0.3); border-radius: 16px; padding: 28px 32px; margin-bottom: 20px; }
+.next-step-card h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--white); margin-bottom: 10px; }
+
+.restart-btn { padding: 12px 28px; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(74,173,220,0.3); border-radius: 8px; color: var(--sky-light); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.2s; margin-top: 16px; }
+.restart-btn:hover { background: rgba(74,173,220,0.12); color: var(--white); }
+
+/* ══════════════════════════════════════
+   DATA PARTICIPATION (below engine)
+══════════════════════════════════════ */
+.participate-section { background: var(--cream); color: var(--text-dark); padding: 100px 48px; position: relative; overflow: hidden; }
+.participate-section::before { content: ''; position: absolute; top: -2px; left: 0; right: 0; height: 80px; background: linear-gradient(to bottom, var(--navy), transparent); z-index: 1; }
+.participate-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.participate-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px; }
+.participate-text h2 em { font-style: normal; color: var(--blue); }
+.participate-text p { font-size: 1rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 16px; }
+
+/* Participate form tabs */
+.ptabs { display: flex; background: rgba(13,31,45,0.06); border: 1px solid rgba(30,107,158,0.2); border-radius: 10px; padding: 5px; margin-bottom: 24px; }
+.ptab { flex: 1; padding: 10px 16px; background: transparent; border: none; border-radius: 7px; color: var(--text-mid); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+.ptab.active { background: var(--blue); color: white; }
+
+.pform-card { background: white; border-radius: 16px; padding: 32px; box-shadow: 0 2px 20px rgba(13,31,45,0.08); }
+.pform-card .form-group label { color: var(--blue); }
+.pform-card input, .pform-card select, .pform-card textarea { background: white; border: 1.5px solid #D0DCE6; color: var(--text-dark); }
+.pform-card input:focus, .pform-card select:focus, .pform-card textarea:focus { border-color: var(--sky); background: var(--sky-pale); }
+.pform-card input::placeholder, .pform-card textarea::placeholder { color: #aab8c2; }
+.pform-card select option { background: white; color: var(--text-dark); }
+.pform-card textarea { resize: vertical; min-height: 80px; width: 100%; }
+
+.months-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+.month-input { display: flex; flex-direction: column; gap: 4px; }
+.month-input label { font-size: 0.7rem !important; color: var(--text-light) !important; }
+.month-input input { padding: 9px 11px !important; font-size: 0.85rem !important; }
+
+.upload-area { border: 2px dashed #C0D0DC; border-radius: 10px; padding: 36px 24px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; background: #F8FBFD; }
+.upload-area:hover { border-color: var(--sky); background: var(--sky-pale); }
+.upload-area input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; padding: 0; border: none; background: none; }
+.upload-icon { font-size: 2rem; margin-bottom: 10px; }
+.upload-title { font-weight: 600; font-size: 0.95rem; color: var(--navy); margin-bottom: 4px; }
+.upload-sub { font-size: 0.82rem; color: var(--text-light); line-height: 1.4; }
+.upload-sub strong { color: var(--blue); }
+.file-preview { display: none; align-items: center; gap: 10px; background: var(--sky-pale); border: 1px solid rgba(74,173,220,0.3); border-radius: 7px; padding: 10px 14px; margin-top: 12px; font-size: 0.82rem; color: var(--blue); }
+.file-preview.show { display: flex; }
+
+.p-range-display { font-size: 1.2rem; font-weight: 700; color: var(--blue); font-family: 'Playfair Display', serif; }
+.pform-card input[type=range] { background: #D0DCE6; }
+.pform-card input[type=range]::-webkit-slider-thumb { background: var(--blue); box-shadow: 0 0 0 4px rgba(30,107,158,0.15); }
+
+.light-cb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.light-cb { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1.5px solid #D0DCE6; border-radius: 8px; cursor: pointer; transition: all 0.15s; }
+.light-cb:hover { border-color: var(--sky); background: var(--sky-pale); }
+.light-cb input { width: 15px; height: 15px; accent-color: var(--blue); padding: 0; border: none; }
+.light-cb span { font-size: 0.85rem; color: var(--text-mid); }
+
+.submit-btn-light { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--blue), var(--sky)); color: white; border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; transition: opacity 0.2s, transform 0.15s; margin-top: 6px; }
+.submit-btn-light:hover { opacity: 0.9; transform: translateY(-1px); }
+.pform-note { text-align: center; font-size: 0.78rem; color: var(--text-light); margin-top: 12px; line-height: 1.5; }
+.pform-note a { color: var(--blue); text-decoration: none; }
+
+.ppanel { display: none; }
+.ppanel.active { display: block; }
+
+.psuccess { display: none; text-align: center; padding: 40px 20px; }
+.psuccess.show { display: block; }
+.psuccess-icon { width: 56px; height: 56px; background: var(--green-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 1.6rem; }
+.psuccess h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--navy); margin-bottom: 10px; }
+.psuccess p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; max-width: 360px; margin: 0 auto; }
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer { background: #060E14; padding: 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--white); }
+.footer-logo span { color: var(--sky); }
+footer p { font-size: 0.8rem; color: var(--text-light); }
+footer a { color: var(--sky); text-decoration: none; }
+
+/* ══════════════════════════════════════
+   SHARED UTILITIES
+══════════════════════════════════════ */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 1; transform: translateY(0); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.animate { opacity: 0; transform: translateY(30px); }
+.reveal.animate.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  .nav-links { gap: 16px; }
+  .hero { padding: 100px 20px 60px; }
+  .stats-strip { flex-direction: column; gap: 24px; }
+  .stat + .stat { padding-left: 0; border-left: none; border-top: 1px solid rgba(74,173,220,0.15); padding-top: 24px; }
+  .mission-inner, .participate-inner { grid-template-columns: 1fr; gap: 40px; }
+  .steps { grid-template-columns: 1fr; }
+  .steps::before { display: none; }
+  .how, .mission, .participate-section, #engine-section { padding: 70px 20px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .cb-grid, .light-cb-grid, .checkbox-grid { grid-template-columns: 1fr; }
+  .months-grid { grid-template-columns: repeat(2, 1fr); }
+  .wcard { padding: 24px 20px; }
+  footer { padding: 28px 20px; flex-direction: column; text-align: center; }
+  .score-bar { gap: 12px; }
+  .rec-top { flex-wrap: wrap; }
+}
+
+/* Green Solutions Tab */
+.report-tabs { display:flex; gap:0; margin-bottom:20px; border-bottom:2px solid rgba(74,173,220,0.15); }
+.report-tab { padding:11px 22px; background:transparent; border:none; color:var(--text-light); font-family:'DM Sans',sans-serif; font-size:0.875rem; font-weight:500; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-2px; transition:all 0.2s; }
+.report-tab.active { color:var(--sky); border-bottom-color:var(--sky); }
+.report-tab:hover { color:var(--white); }
+.report-tab-panel { display:none; }
+.report-tab-panel.active { display:block; }
+
+.green-card { background:rgba(30,107,60,0.08); border:1px solid rgba(30,107,60,0.25); border-radius:12px; padding:20px; margin-bottom:12px; }
+.green-card-header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:8px; }
+.green-card-name { font-weight:600; font-size:0.975rem; color:var(--white); }
+.green-card-cost { font-size:0.75rem; font-weight:600; padding:3px 10px; border-radius:100px; background:rgba(30,107,60,0.25); color:#5CDB95; white-space:nowrap; }
+.green-card-desc { font-size:0.875rem; color:var(--text-light); line-height:1.65; }
+.green-card-impact { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.green-pill { font-size:0.72rem; font-weight:500; padding:3px 9px; border-radius:100px; background:rgba(74,173,220,0.1); color:var(--sky-light); }
+.green-section-title { font-family:'Playfair Display',serif; font-size:1rem; color:#5CDB95; margin:20px 0 10px; display:flex; align-items:center; gap:8px; }
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+  NAV
+════════════════════════════════════ -->
+<nav id="mainNav">
+  <a href="#" class="logo">Home<span>IQ</span></a>
+  <div class="nav-links">
+    <a href="#how">How It Works</a>
+    <a href="#participate">Research</a>
+    <a href="#engine-section" class="nav-cta">Get My Free Report</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════
+  HERO
+════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="heat-lines" id="heatLines"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span>Now Recruiting DFW Homeowners</div>
+    <h1>Your Texas home<br>deserves a smarter<br><em>energy plan.</em></h1>
+    <p class="hero-sub">HomeIQ is a free AI platform that tells DFW homeowners <strong>exactly which upgrades will lower their bill most</strong> — ranked by ROI, matched to their specific home, with vetted local contractors ready to help.</p>
+    <div class="hero-ctas">
+      <a href="#engine-section" class="btn-primary">Get My Free Report →</a>
+      <a href="#how" class="btn-secondary">How It Works</a>
+    </div>
+    <div class="stats-strip">
+      <div class="stat"><div class="stat-number">$1,833<span>/yr</span></div><div class="stat-label">Avg. Texas household electricity spend in 2024</div></div>
+      <div class="stat"><div class="stat-number">30<span>%+</span></div><div class="stat-label">Rise in residential energy costs since 2020</div></div>
+      <div class="stat"><div class="stat-number">27<span>%</span></div><div class="stat-label">of a DFW home's energy is wasted through poor insulation and air leaks</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+  MISSION
+════════════════════════════════════ -->
+<section class="mission">
+  <div class="mission-inner">
+    <div class="mission-text reveal">
+      <h2>Built for DFW.<br>Built for <em>real homes.</em></h2>
+      <p>Most energy efficiency tools give you generic national averages. HomeIQ is built specifically for Texas — where summers are brutal, housing stock is aging, and homeowners have no trusted guide to tell them what to do first.</p>
+      <p>There is no free, personalized guide that tells homeowners exactly what to do — and connects them with someone to do it. We're building that.</p>
+      <p>Participants in our research phase get free early access and a personalized energy report at launch. Your data stays private. Your bill goes down.</p>
+    </div>
+    <div class="mission-cards reveal">
+      <div class="mission-card">
+        <div class="mission-card-label">The Problem</div>
+        <div class="mission-card-value">73%</div>
+        <div class="mission-card-desc">of Americans are concerned about rising utility bills — yet no trusted, personalized advisor exists to tell them what to do.</div>
+      </div>
+      <div class="mission-card orange">
+        <div class="mission-card-label">The Gap</div>
+        <div class="mission-card-value">#1</div>
+        <div class="mission-card-desc">challenge homeowners face: finding the right professional. Ahead of budget. Ahead of time. We solve both.</div>
+      </div>
+      <div class="mission-card navy">
+        <div class="mission-card-label">Our Commitment</div>
+        <div class="mission-card-value">Free.</div>
+        <div class="mission-card-desc">Always free for homeowners. We earn from contractors and partners — never from you.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+  HOW IT WORKS
+════════════════════════════════════ -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <h2 class="reveal">How HomeIQ works</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Tell us about your home</h3>
+        <p>Share basic details — home age, size, heating type, and recent energy bills. Takes under 5 minutes.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>Get your personalized report</h3>
+        <p>Our AI generates a ranked list of upgrades specific to your home — from free habit changes to major installations — ordered by ROI.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>Act with confidence</h3>
+        <p>Every recommendation includes savings estimates, available rebates, and 3–5 vetted DFW contractors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+  RECOMMENDATION ENGINE
+════════════════════════════════════ -->
+<section id="engine-section">
+  <div class="engine-header reveal">
+    <span class="section-eyebrow">Free Personalized Report</span>
+    <h2>Get your HomeIQ Report</h2>
+    <p>Answer a few questions about your home and we'll tell you exactly what to do — ranked by what saves you the most money first.</p>
+  </div>
+
+  <div class="wizard">
+    <!-- Progress -->
+    <div class="progress-wrap reveal">
+      <div class="progress-bar">
+        <div class="step-dot active" id="dot1">1</div>
+        <div class="step-line" id="line1"></div>
+        <div class="step-dot" id="dot2">2</div>
+        <div class="step-line" id="line2"></div>
+        <div class="step-dot" id="dot3">3</div>
+        <div class="step-line" id="line3"></div>
+        <div class="step-dot" id="dot4">4</div>
+      </div>
+      <div class="step-labels">
+        <span class="step-label">Your Home</span>
+        <span class="step-label">Energy Bills</span>
+        <span class="step-label">Current Setup</span>
+        <span class="step-label">Your Report</span>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step-panel active" id="step1">
+      <div class="wcard">
+        <h2>Tell us about your home</h2>
+        <p class="subtitle">Basic details help us understand what your home was built to — and what it's likely missing.</p>
+        <div class="form-grid">
+          <div class="form-group"><label>ZIP Code</label><input type="text" id="zip" placeholder="e.g. 76109" maxlength="5"></div>
+          <div class="form-group"><label>Year Built</label><input type="number" id="yearBuilt" placeholder="e.g. 1988" min="1900" max="2025"></div>
+          <div class="form-group"><label>Square Footage</label><input type="number" id="sqft" placeholder="e.g. 2200" min="400" max="15000"></div>
+          <div class="form-group">
+            <label>Home Type</label>
+            <select id="homeType">
+              <option value="" disabled selected>Select</option>
+              <option value="single">Single family home</option>
+              <option value="townhouse">Townhouse</option>
+              <option value="condo">Condo / Apartment</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Number of Floors</label>
+            <select id="floors">
+              <option value="" disabled selected>Select</option>
+              <option value="1">1 story</option>
+              <option value="2">2 stories</option>
+              <option value="3">3+ stories</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Electric Provider</label>
+            <select id="provider">
+              <option value="" disabled selected>Select</option>
+              <option value="oncor">Oncor territory</option>
+              <option value="txu">TXU Energy</option>
+              <option value="reliant">Reliant Energy</option>
+              <option value="green_mountain">Green Mountain Energy</option>
+              <option value="gexa">Gexa Energy</option>
+              <option value="other">Other / Not sure</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn-next-w" onclick="goToStep(2)">Next →</button></div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-panel" id="step2">
+      <div class="wcard">
+        <h2>Your energy bills</h2>
+        <p class="subtitle">Enter what you can — even a few months is enough. Summer bills are most useful for DFW homes.</p>
+        <div class="form-grid">
+          <div class="form-group"><label>Avg Summer Bill (Jun–Aug) $</label><input type="number" id="summerBill" placeholder="e.g. 320" min="0" max="9999"></div>
+          <div class="form-group"><label>Avg Winter Bill (Dec–Feb) $</label><input type="number" id="winterBill" placeholder="e.g. 145" min="0" max="9999"></div>
+          <div class="form-group full"><label>Estimated Annual Electric Spend $</label><input type="number" id="annualBill" placeholder="e.g. 2400 (or leave blank — we'll estimate)" min="0" max="99999"></div>
+          <div class="form-group full range-wrap">
+            <label>Current Monthly Bill (approx.) $</label>
+            <div class="range-val" id="currentBillDisplay">$220 / month</div>
+            <input type="range" id="currentBill" min="50" max="800" value="220" step="10"
+              oninput="document.getElementById('currentBillDisplay').textContent = '$' + this.value + ' / month'">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-back" onclick="goToStep(1)">← Back</button>
+          <button class="btn-next-w" onclick="goToStep(3)">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-panel" id="step3">
+      <div class="wcard">
+        <h2>Your home's current setup</h2>
+        <p class="subtitle">Tell us what you already have so we don't recommend things you've already done.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Primary Heating System</label>
+            <select id="heating">
+              <option value="" disabled selected>Select</option>
+              <option value="gas_furnace">Natural gas furnace</option>
+              <option value="heat_pump">Electric heat pump</option>
+              <option value="electric_resistance">Electric resistance</option>
+              <option value="propane">Propane</option>
+              <option value="unknown">Not sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>HVAC Age</label>
+            <select id="hvacAge">
+              <option value="" disabled selected>Select</option>
+              <option value="new">Under 5 years</option>
+              <option value="mid">5–12 years</option>
+              <option value="old">13–20 years</option>
+              <option value="very_old">Over 20 years</option>
+              <option value="unknown">Not sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Attic Insulation</label>
+            <select id="insulation">
+              <option value="" disabled selected>Select</option>
+              <option value="good">Recently upgraded (R-38+)</option>
+              <option value="ok">Some insulation (R-19 to R-30)</option>
+              <option value="poor">Minimal / original (under R-19)</option>
+              <option value="unknown">Not sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Window Type</label>
+            <select id="windows">
+              <option value="" disabled selected>Select</option>
+              <option value="double_new">Double pane, newer</option>
+              <option value="double_old">Double pane, older</option>
+              <option value="single">Single pane</option>
+              <option value="unknown">Not sure</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top: 20px;">
+          <label style="display:block; font-size:0.76rem; font-weight:600; text-transform:uppercase; letter-spacing:0.07em; color:var(--sky-light); margin-bottom:10px;">Upgrades already completed (we'll skip these)</label>
+          <div class="cb-grid">
+            <label class="cb-item"><input type="checkbox" value="smart_thermostat"><span>Smart thermostat</span></label>
+            <label class="cb-item"><input type="checkbox" value="led_lighting"><span>LED lighting throughout</span></label>
+            <label class="cb-item"><input type="checkbox" value="weatherstripping"><span>Weatherstripping / air sealing</span></label>
+            <label class="cb-item"><input type="checkbox" value="solar"><span>Solar panels</span></label>
+            <label class="cb-item"><input type="checkbox" value="new_hvac"><span>New HVAC (last 5 years)</span></label>
+            <label class="cb-item"><input type="checkbox" value="duct_sealing"><span>Duct sealing</span></label>
+            <label class="cb-item"><input type="checkbox" value="heat_pump_wh"><span>Heat pump water heater</span></label>
+            <label class="cb-item"><input type="checkbox" value="window_film"><span>Window film / solar shades</span></label>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-back" onclick="goToStep(2)">← Back</button>
+          <button class="btn-generate" onclick="generateReport()">Generate My Report →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Analyzing your home profile against DFW energy data…</p>
+    </div>
+
+    <!-- REPORT -->
+    <div id="report">
+      <div class="report-header">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h1>Your HomeIQ Report</h1>
+            <p id="reportSubtitle"></p>
+          </div>
+          <button class="restart-btn" onclick="restartWizard()">← Start Over</button>
+        </div>
+        <div class="score-bar" id="scoreBar"></div>
+      </div>
+      <div class="iq-score-wrap">
+        <div class="iq-score-ring" id="scoreRing">
+          <div class="iq-score-num" id="scoreNum"></div>
+          <div class="iq-score-sublabel">/100</div>
+        </div>
+        <div class="iq-title">Your HomeIQ Score</div>
+        <div class="iq-sub" id="scoreDesc"></div>
+      </div>
+      <div class="context-box" id="billContext"></div>
+
+      <!-- Report Tabs -->
+      <div class="report-tabs">
+        <button class="report-tab active" onclick="switchReportTab('tab-upgrades', this)">💡 Upgrades & ROI</button>
+        <button class="report-tab" onclick="switchReportTab('tab-green', this)">🌿 Green & Natural</button>
+        <button class="report-tab" onclick="switchReportTab('tab-rebates', this)">💰 Rebates</button>
+      </div>
+
+      <div class="report-tab-panel active" id="tab-upgrades">
+        <div id="recommendations"></div>
+      </div>
+
+      <div class="report-tab-panel" id="tab-green">
+        <div id="greenSolutions"></div>
+      </div>
+
+      <div class="report-tab-panel" id="tab-rebates">
+        <div id="rebatesPanel"></div>
+      </div>
+<!-- rebates now in tab -->
+      <div class="next-step-card">
+        <h2>Your recommended next step</h2>
+        <p id="nextStep" style="color:rgba(255,255,255,0.8); font-size:0.95rem; line-height:1.7;"></p>
+        <div style="margin-top:18px; padding:14px 16px; background:rgba(255,255,255,0.06); border-radius:8px; font-size:0.82rem; color:rgba(255,255,255,0.45); line-height:1.6;">
+          HomeIQ is in research mode. Contractor matching and financing options launching soon. Early access members get their full report and contractor matches at launch — free.
+        </div>
+        <button class="restart-btn" onclick="restartWizard()">Run Another Report →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+  DATA PARTICIPATION
+════════════════════════════════════ -->
+<section class="participate-section" id="participate">
+  <div class="participate-inner">
+    <div class="participate-text">
+      <h2>Help us build something<br>DFW actually <em>needs</em></h2>
+      <p>HomeIQ is in its research phase. Every DFW homeowner who shares real bill data helps us calibrate recommendations that are accurate for your zip code, your home age, your utility rates — not some average home in Ohio.</p>
+      <p>If you just ran your report above, your home data is already captured — just add your email to claim early access and optionally upload your actual bills.</p>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-top:28px;">
+        <div style="display:flex; align-items:center; gap:12px; font-size:0.9rem; color:var(--text-mid);">
+          <span style="color:var(--green); font-size:1.1rem;">✓</span> Free early access + contractor matching at launch
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; font-size:0.9rem; color:var(--text-mid);">
+          <span style="color:var(--green); font-size:1.1rem;">✓</span> Your bill data calibrates better recommendations for all DFW homes
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; font-size:0.9rem; color:var(--text-mid);">
+          <span style="color:var(--green); font-size:1.1rem;">✓</span> Private — never sold, never shared
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="ptabs">
+        <button class="ptab active" id="ptab-join" onclick="switchPTab('pjoin', event)">Join Waitlist</button>
+        <button class="ptab" id="ptab-bills" onclick="switchPTab('pbills', event)">Upload Bills</button>
+      </div>
+
+      <div class="pform-card">
+
+        <!-- JOIN WAITLIST -->
+        <div class="ppanel active" id="pjoin">
+          <div id="wizardDataNotice" style="display:none; background:#EAF6FF; border:1px solid #BAE0F5; border-radius:8px; padding:12px 16px; margin-bottom:18px; font-size:0.85rem; color:#1E6B9E; line-height:1.5;">
+            ✓ <strong>Your home data from the report above is saved.</strong> Just add your email and we'll notify you at launch.
+          </div>
+          <form id="surveyForm" onsubmit="handleSurveySubmit(event)">
+            <div class="form-grid" style="margin-bottom:16px;">
+              <div class="form-group"><label>First Name</label><input id="s_firstname" type="text" placeholder="Jane" required></div>
+              <div class="form-group"><label>Last Name</label><input id="s_lastname" type="text" placeholder="Smith"></div>
+              <div class="form-group"><label>Email Address</label><input id="s_email" type="email" placeholder="jane@email.com" required></div>
+              <div class="form-group"><label>ZIP Code</label><input id="s_zip" type="text" placeholder="76109" maxlength="5" pattern="[0-9]{5}" required></div>
+              <!-- Hidden fields auto-populated from wizard -->
+              <input type="hidden" id="s_year" value="">
+              <input type="hidden" id="s_sqft" value="">
+              <input type="hidden" id="s_heating" value="">
+              <input type="hidden" id="s_hometype" value="">
+              <input type="hidden" id="s_bill" value="200">
+              <div class="form-group full" id="extraQuestionsWrap">
+                <div style="font-size:0.8rem;color:var(--text-light);margin-bottom:10px;font-style:italic;">Haven't run your report yet? A couple quick questions:</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="form-group">
+                    <label>Year Built</label>
+                    <input id="s_year_vis" type="number" placeholder="e.g. 1988" min="1900" max="2025"
+                      oninput="document.getElementById('s_year').value=this.value">
+                  </div>
+                  <div class="form-group">
+                    <label>Avg Monthly Bill ($)</label>
+                    <input id="s_bill_vis" type="number" placeholder="e.g. 220" min="0" max="9999"
+                      oninput="document.getElementById('s_bill').value=this.value">
+                  </div>
+                </div>
+              </div>
+              <div class="form-group full">
+                <label>Anything about your home or bills? (optional)</label>
+                <textarea id="s_notes" placeholder="e.g. My upstairs is always hotter, my bill spiked this summer..."></textarea>
+              </div>
+            </div>
+            <button type="submit" id="surveySubmitBtn" class="submit-btn-light">Claim Early Access →</button>
+            <div id="surveyError" style="display:none;color:#e07b39;font-size:0.82rem;margin-top:8px;text-align:center;"></div>
+            <p class="pform-note">Private &amp; never sold. <a href="#">Privacy policy.</a></p>
+          </form>
+        </div>
+
+
+        <!-- BILLS -->
+        <div class="ppanel" id="pbills">
+          <form id="billsForm" onsubmit="handleBillsSubmit(event)">
+            <div class="form-grid" style="margin-bottom:16px;">
+              <div class="form-group"><label>Email Address</label><input id="b_email" type="email" placeholder="jane@email.com" required></div>
+              <div class="form-group"><label>ZIP Code</label><input id="b_zip" type="text" placeholder="76109" maxlength="5" required></div>
+              <div class="form-group full">
+                <label>Upload Your Bills (PDF, JPG, PNG)</label>
+                <div class="upload-area" id="uploadArea">
+                  <input id="b_files" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple onchange="handleFileSelect(event)">
+                  <div class="upload-icon">📄</div>
+                  <div class="upload-title">Drop bills here or click to browse</div>
+                  <div class="upload-sub">Up to <strong>12 months</strong> of electric bills. PDF, JPG, or PNG.</div>
+                </div>
+                <div class="file-preview" id="filePreview"><span>📎</span><span id="fileNames"></span></div>
+              </div>
+              <div class="form-group full">
+                <label>Or Enter Monthly Bills Manually ($)</label>
+                <div class="months-grid">
+                  <div class="month-input"><label>Jan</label><input class="b_month" data-month="jan" type="number" placeholder="$"></div>
+                  <div class="month-input"><label>Feb</label><input class="b_month" data-month="feb" type="number" placeholder="$"></div>
+                  <div class="month-input"><label>Mar</label><input class="b_month" data-month="mar" type="number" placeholder="$"></div>
+                  <div class="month-input"><label>Apr</label><input class="b_month" data-month="apr" type="number" placeholder="$"></div>
+                  <div class="month-input"><label>May</label><input class="b_month" data-month="may" type="number" placeholder="$"></div>
+                  <div class="month-input"><label>Jun</label><input class="b_month" data-month="jun" type="number" placeholder="$"></div>
+                  <div class="month-input"><label>Jul</label><input class="b_month" data-month="jul" type="number" placeholder="$"></div>
+                  <div class="month-input"><label>Aug</label><input class="b_month" data-month="aug" type="number" placeholder="$"></div>
+                  <div class="month-input"><label>Sep</label><input class="b_month" data-month="sep" type="number" placeholder="$"></div>
+                  <div class="month-input"><label>Oct</label><input class="b_month" data-month="oct" type="number" placeholder="$"></div>
+                  <div class="month-input"><label>Nov</label><input class="b_month" data-month="nov" type="number" placeholder="$"></div>
+                  <div class="month-input"><label>Dec</label><input class="b_month" data-month="dec" type="number" placeholder="$"></div>
+                </div>
+              </div>
+              <div class="form-group full">
+                <label>Electric Provider</label>
+                <select id="b_provider">
+                  <option value="" disabled selected>Select</option>
+                  <option>Oncor (delivery)</option>
+                  <option>TXU Energy</option>
+                  <option>Reliant Energy</option>
+                  <option>Green Mountain Energy</option>
+                  <option>Gexa Energy</option>
+                  <option>Other / Not sure</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" id="billsSubmitBtn" class="submit-btn-light">Submit My Bill Data →</button>
+            <div id="billsError" style="display:none;color:#e07b39;font-size:0.82rem;margin-top:8px;text-align:center;"></div>
+            <p class="pform-note">Used only to calibrate HomeIQ's recommendations. <a href="#">Privacy policy.</a></p>
+          </form>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="psuccess" id="psuccess">
+          <div class="psuccess-icon">✓</div>
+          <h3>You're in. Thank you.</h3>
+          <p>You'll be among the first to receive a full HomeIQ report with contractor matching when we launch — completely free.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+  FOOTER
+════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">Home<span>IQ</span></div>
+  <p>Built in Fort Worth, TX &nbsp;·&nbsp; <a href="/cdn-cgi/l/email-protection#1c74797070735c74737179756d327f7371"><span class="__cf_email__" data-cfemail="1b737e7777745b7374767e726a35787476">[email&#160;protected]</span></a></p>
+  <p>© 2026 HomeIQ &nbsp;·&nbsp; <a href="#">Privacy Policy</a></p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+// ════════════════════════════════════
+// API — Netlify Functions → Neon DB
+// ════════════════════════════════════
+async function apiPost(endpoint, data) {
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.error || 'Request failed');
+  return json;
+}
+
+// ════════════════════════════════════
+// NAV SCROLL EFFECT
+// ════════════════════════════════════
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ════════════════════════════════════
+// HEAT LINES
+// ════════════════════════════════════
+const container = document.getElementById('heatLines');
+for (let i = 0; i < 12; i++) {
+  const line = document.createElement('div');
+  line.className = 'heat-line';
+  line.style.cssText = `top:${8+i*7.5}%; width:${60+Math.random()*40}%; left:${Math.random()*20}%; animation-delay:${Math.random()*4}s; animation-duration:${3+Math.random()*3}s;`;
+  container.appendChild(line);
+}
+
+// ════════════════════════════════════
+// SCROLL REVEAL
+// ════════════════════════════════════
+// Only animate if IntersectionObserver is available and not in a sandboxed iframe
+try {
+  const testEl = document.createElement('div');
+  document.body.appendChild(testEl);
+  const testObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      // Observer works — add animate class and observe all reveal elements
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('animate'));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        });
+      }, { threshold: 0.05 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      testObserver.disconnect();
+    }
+  });
+  testObserver.observe(testEl);
+  setTimeout(() => { testEl.remove(); }, 100);
+} catch(e) {
+  // Observer not available — elements stay visible (default)
+}
+
+// ════════════════════════════════════
+// PARTICIPATION FORM
+// ════════════════════════════════════
+function switchPTab(id, e) {
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.ppanel').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById(id).classList.add('active');
+  const succ = document.getElementById('psuccess');
+  if (succ) succ.classList.remove('show');
+}
+
+function populateParticipationForm(d) {
+  if (!d) return;
+  try {
+    if (d.yearBuilt) { document.getElementById('s_year').value = d.yearBuilt; const v = document.getElementById('s_year_vis'); if(v) v.value = d.yearBuilt; }
+    if (d.sqft) document.getElementById('s_sqft').value = d.sqft;
+    if (d.heating) document.getElementById('s_heating').value = d.heating;
+    if (d.homeType) document.getElementById('s_hometype').value = d.homeType;
+    if (d.currentBill) { document.getElementById('s_bill').value = d.currentBill; const v = document.getElementById('s_bill_vis'); if(v) v.value = d.currentBill; }
+    if (d.zip) { document.getElementById('s_zip').value = d.zip; const bz = document.getElementById('b_zip'); if(bz) bz.value = d.zip; }
+    document.getElementById('wizardDataNotice').style.display = 'block';
+    document.getElementById('extraQuestionsWrap').style.display = 'none';
+  } catch(e) { console.log('populate error', e); }
+}
+function handleFileSelect(e) {
+  const files = Array.from(e.target.files);
+  if (files.length > 0) {
+    document.getElementById('fileNames').textContent = files.map(f => f.name).join(', ');
+    document.getElementById('filePreview').classList.add('show');
+  }
+}
+
+async function handleSurveySubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('surveySubmitBtn');
+  const errDiv = document.getElementById('surveyError');
+  btn.textContent = 'Submitting…';
+  btn.disabled = true;
+  errDiv.style.display = 'none';
+
+  const upgrades = Array.from(document.querySelectorAll('.s_upgrade:checked')).map(c => c.value).join(', ');
+
+  try {
+    await apiPost('/.netlify/functions/submit-survey', {
+      firstname:    document.getElementById('s_firstname').value.trim(),
+      lastname:     document.getElementById('s_lastname').value.trim(),
+      email:        document.getElementById('s_email').value.trim(),
+      zipcode:      document.getElementById('s_zip').value.trim(),
+      year_built:   parseInt(document.getElementById('s_year').value) || null,
+      sqft:         parseInt(document.getElementById('s_sqft').value) || null,
+      heating_type: document.getElementById('s_heating').value || null,
+      home_type:    document.getElementById('s_hometype').value || null,
+      monthly_bill: parseInt(document.getElementById('s_bill').value),
+      upgrades_completed: upgrades || null,
+      notes:        document.getElementById('s_notes').value.trim() || null,
+    });
+    document.querySelectorAll('.ppanel').forEach(p => p.classList.remove('active'));
+    document.getElementById('psuccess').classList.add('show');
+  } catch (err) {
+    errDiv.textContent = 'Something went wrong — please try again.';
+    errDiv.style.display = 'block';
+    btn.textContent = 'Claim Early Access →';
+    btn.disabled = false;
+  }
+}
+
+async function handleBillsSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('billsSubmitBtn');
+  const errDiv = document.getElementById('billsError');
+  btn.textContent = 'Submitting…';
+  btn.disabled = true;
+  errDiv.style.display = 'none';
+
+  const email = document.getElementById('b_email').value.trim();
+  const zip   = document.getElementById('b_zip').value.trim();
+
+  // Collect manual monthly bills
+  const monthlyBills = {};
+  document.querySelectorAll('.b_month').forEach(inp => {
+    if (inp.value) monthlyBills[inp.dataset.month] = parseFloat(inp.value);
+  });
+
+  try {
+    await apiPost('/.netlify/functions/submit-bills', {
+      email,
+      zipcode:      zip,
+      provider:     document.getElementById('b_provider').value || null,
+      manual_bills: Object.keys(monthlyBills).length ? monthlyBills : null,
+    });
+
+    document.querySelectorAll('.ppanel').forEach(p => p.classList.remove('active'));
+    document.getElementById('psuccess').classList.add('show');
+  } catch (err) {
+    errDiv.textContent = 'Something went wrong — please try again.';
+    errDiv.style.display = 'block';
+    btn.textContent = 'Submit My Bill Data →';
+    btn.disabled = false;
+  }
+}
+
+
+const GREEN_SOLUTIONS = [
+  {
+    category: "🌳 Trees & Shade",
+    items: [
+      { name:"Western Red Cedar or Live Oak (West Side)", cost:"Free–$150 each", impact:["10–15% cooling reduction","Permanent value","Increases property value"], desc:"3–4 native shade trees on the west and southwest side intercept afternoon sun before it hits your walls and windows. Live oaks are DFW-native, drought-tolerant once established, and grow fast enough to provide meaningful shade within 3–5 years." },
+      { name:"Deciduous Vines on West-Facing Trellis", cost:"$20–$80", impact:["Blocks radiant wall heat","Seasonal — bare in winter","DIY weekend project"], desc:"A fast-growing native vine like Trumpet Creeper or Cross Vine on a simple trellis provides summer shading while allowing winter sun through. One of the most overlooked and cheapest interventions for west-facing walls in DFW." },
+      { name:"Shade Pergola or Patio Cover (South/West)", cost:"$500–$3,000", impact:["Shades glass doors and windows","Reduces indoor temp 4–8°F","Usable outdoor space"], desc:"A pergola over a south or west-facing patio blocks high summer sun angles that hammer glass doors and sliding windows. Lattice-top pergolas let in diffused light while blocking direct solar load." },
+    ]
+  },
+  {
+    category: "💨 Airflow & Natural Ventilation",
+    items: [
+      { name:"Whole-House Fan (Attic Exhaust)", cost:"$300–$800 installed", impact:["Flushes heat in 5–10 min","Replaces AC on mild evenings","Payback under 2 years"], desc:"In DFW's shoulder seasons (March–May, October–November) when nights cool below 75°F, a whole-house fan pulls cool outdoor air through windows and exhausts attic heat in minutes. A 2,000 sq ft home fan uses 1/10th the energy of AC." },
+      { name:"Strategic Window Opening Schedule", cost:"Free", impact:["Immediate","Works best Oct–May","Reduces night cooling load"], desc:"DFW has 180+ days/year when nighttime temps drop below 70°F. Opening cross-ventilation paths (north-facing and south-facing windows together) creates passive airflow that can reduce indoor temps by 6–10°F without running the AC." },
+      { name:"Ceiling Fan Direction & Speed Optimization", cost:"Free", impact:["Allows 4°F thermostat raise","$0 cost","Works year-round"], desc:"Counterclockwise in summer at high speed creates a wind-chill effect. Clockwise in winter at low speed pushes warm air down from the ceiling. Most DFW homes have fans but run them wrong — or leave them on when no one is in the room." },
+    ]
+  },
+  {
+    category: "🌱 Landscaping & Ground Cover",
+    items: [
+      { name:"Mulching Around Foundation (3–4 inch layer)", cost:"$50–$200", impact:["Reduces soil heat absorption","Protects foundation","Retains moisture"], desc:"Bare soil and dark mulch around a DFW home's foundation absorbs heat all day and radiates it back at night. A 3–4 inch layer of light-colored or organic mulch keeps foundation temps significantly lower and reduces the thermal mass effect on your slab." },
+      { name:"Replace Dark Hardscape with Light Pavers or Gravel", cost:"$200–$1,500", impact:["Reduces urban heat island effect","Lower ambient temp around home","Reduces radiant heat into windows"], desc:"Dark asphalt driveways and patios reach 140–160°F on DFW summer days and radiate heat into your home for hours after sunset. Light-colored concrete, pavers, or pea gravel stay 40–60°F cooler and meaningfully lower the temperature of air entering your home." },
+      { name:"Native Ground Cover Instead of Grass (North/East Sides)", cost:"$100–$400", impact:["Eliminates lawn heat","Drought tolerant","Reduces irrigation"], desc:"Buffalo grass and other DFW-native ground covers stay cooler than turf grass and don't require irrigation once established. On north and east sides where shade limits grass growth anyway, native ground cover eliminates a persistent heat source with zero ongoing cost." },
+    ]
+  },
+  {
+    category: "🏠 Passive Design & Behavioral",
+    items: [
+      { name:"Thermal Mass Furniture Arrangement", cost:"Free", impact:["Free","Immediate","Reduces temperature swings"], desc:"Heavy furniture (bookshelves, stone surfaces, tile floors) absorbs heat during the day and releases it slowly. Positioning thermal mass near east-facing windows absorbs morning sun before it warms the air. A counterintuitive but real effect in high-swing DFW climate." },
+      { name:"Cooking & Appliance Scheduling", cost:"Free", impact:["Reduces peak AC load","Saves on demand charges","Immediate"], desc:"Every burner on a gas range generates 6,000–10,000 BTU directly into your kitchen. Shifting cooking to early morning or using a slow cooker, Instant Pot, or outdoor grill during peak summer hours (3–7pm) meaningfully reduces the load your AC has to fight against." },
+      { name:"Interior Shading — Blackout Curtains on West Windows", cost:"$30–$120", impact:["Blocks 90% of solar heat gain","Immediate","DIY install"], desc:"West-facing windows in DFW receive direct afternoon sun from 1–7pm in summer. Heavy blackout curtains or cellular shades reduce solar heat gain by up to 90% on those windows. Cheaper than window film and removable — good first step before committing to film or replacement windows." },
+    ]
+  },
+];
+
+// ════════════════════════════════════
+// REPORT TAB SWITCHER
+// ════════════════════════════════════
+function switchReportTab(tabId, btn) {
+  document.querySelectorAll('.report-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.report-tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+
+function renderGreenSolutions(d) {
+  let html = `<div style="margin-bottom:16px;padding:14px 18px;background:rgba(30,107,60,0.1);border:1px solid rgba(30,107,60,0.25);border-radius:10px;font-size:0.875rem;color:#5CDB95;line-height:1.6;">
+    🌿 These solutions work <strong>alongside</strong> your upgrade recommendations — not instead of them. Most are free or under $200, and many compound in value over time.
+  </div>`;
+  GREEN_SOLUTIONS.forEach(section => {
+    html += `<div class="green-section-title">${section.category}</div>`;
+    section.items.forEach(item => {
+      html += `<div class="green-card">
+        <div class="green-card-header">
+          <div class="green-card-name">${item.name}</div>
+          <div class="green-card-cost">${item.cost}</div>
+        </div>
+        <div class="green-card-desc">${item.desc}</div>
+        <div class="green-card-impact">${item.impact.map(i=>`<span class="green-pill">${i}</span>`).join('')}</div>
+      </div>`;
+    });
+  });
+  document.getElementById('greenSolutions').innerHTML = html;
+}
+
+function renderRebatesTab() {
+  const html = `<div style="margin-bottom:16px;">` +
+    DFW_REBATES.map(r=>`
+    <div style="display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid rgba(74,173,220,0.1);">
+      <div style="background:rgba(30,107,60,0.2);color:#5CDB95;font-weight:700;font-size:0.75rem;padding:3px 10px;border-radius:100px;white-space:nowrap;margin-top:2px;flex-shrink:0;">${r.amount}</div>
+      <div><div style="font-weight:600;font-size:0.9rem;color:var(--white);margin-bottom:3px;">${r.name}</div><div style="font-size:0.82rem;color:var(--text-light);line-height:1.55;">${r.desc}</div></div>
+    </div>`).join('') + `</div>`;
+  document.getElementById('rebatesPanel').innerHTML = html;
+}
+
+// ════════════════════════════════════
+// WIZARD NAVIGATION
+// ════════════════════════════════════
+let currentStep = 1;
+
+function goToStep(step) {
+  if (currentStep <= 3) {
+    const cur = document.getElementById('step' + currentStep);
+    if (cur) cur.classList.remove('active');
+  }
+  if (step <= 3) {
+    const nxt = document.getElementById('step' + step);
+    if (nxt) nxt.classList.add('active');
+  }
+  for (let i = 1; i <= 4; i++) {
+    const dot = document.getElementById('dot' + i);
+    const line = document.getElementById('line' + i);
+    if (!dot) continue;
+    if (i < step) { dot.classList.add('done'); dot.classList.remove('active'); }
+    else if (i === step) { dot.classList.add('active'); dot.classList.remove('done'); }
+    else { dot.classList.remove('done'); dot.classList.remove('active'); }
+    if (line) { if (i < step) line.classList.add('done'); else line.classList.remove('done'); }
+  }
+  currentStep = step;
+  document.getElementById('engine-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function restartWizard() {
+  document.getElementById('report').style.display = 'none';
+  currentStep = 0;
+  goToStep(1);
+}
+
+// ════════════════════════════════════
+// RECOMMENDATION ENGINE DATA
+// ════════════════════════════════════
+const DFW_BENCHMARKS = { summer_per_sqft: 0.115, winter_per_sqft: 0.048, annual_per_sqft: 0.82 };
+
+const INSULATION_BY_ERA = {
+  pre1970: { attic: 6,  wall: 7,  label: "pre-1970 construction standard" },
+  e1970s:  { attic: 11, wall: 9,  label: "1970s construction standard" },
+  e1980s:  { attic: 19, wall: 11, label: "1980s construction standard" },
+  e1990s:  { attic: 30, wall: 13, label: "1990s construction standard" },
+  e2000s:  { attic: 38, wall: 13, label: "2000s construction standard" },
+  e2010s:  { attic: 49, wall: 15, label: "2010s construction standard" },
+  modern:  { attic: 49, wall: 15, label: "modern construction standard" },
+};
+
+function getEra(year) {
+  if (!year || year < 1970) return 'pre1970';
+  if (year < 1980) return 'e1970s';
+  if (year < 1990) return 'e1980s';
+  if (year < 2000) return 'e1990s';
+  if (year < 2010) return 'e2000s';
+  if (year < 2020) return 'e2010s';
+  return 'modern';
+}
+
+const UPGRADES = [
+  { id:"attic_insulation", name:"Attic Insulation Upgrade (R-38+)", tier:1, baseCost:2500, baseSavings:420, rebate:200, rebateNote:"Oncor rebate available", category:"insulation", excludedBy:[],
+    relevantIf:(d)=> d.insulation !== 'good' && getEra(d.yearBuilt) !== 'modern' && getEra(d.yearBuilt) !== 'e2010s',
+    savingsMultiplier:(d)=>({pre1970:1.5,e1970s:1.4,e1980s:1.2,e1990s:1.0,e2000s:0.6,e2010s:0.3,modern:0})[getEra(d.yearBuilt)]||1,
+    why:(d)=>`Your ${d.yearBuilt||'older'} home was built to the <strong>${INSULATION_BY_ERA[getEra(d.yearBuilt)].label}</strong> (R-${INSULATION_BY_ERA[getEra(d.yearBuilt)].attic} attic). DFW requires R-38 minimum. Attic insulation is the <strong>single highest-ROI upgrade</strong> for most pre-2000 DFW homes — it directly reduces AC load across 5–6 months of cooling season.` },
+  { id:"duct_sealing", name:"HVAC Duct Sealing & Testing", tier:1, baseCost:1800, baseSavings:310, rebate:150, rebateNote:"Oncor rebate available", category:"hvac", excludedBy:["duct_sealing"],
+    relevantIf:(d)=> !d.completed.includes('duct_sealing') && ['pre1970','e1970s','e1980s','e1990s','e2000s'].includes(getEra(d.yearBuilt)),
+    savingsMultiplier:(d)=>getEra(d.yearBuilt)<='e1970s'?1.3:getEra(d.yearBuilt)<='e1980s'?1.1:0.9,
+    why:()=>`In pre-2000 DFW homes, <strong>20–30% of cooled air leaks through duct connections</strong> before reaching living spaces. You're paying to cool your attic. Duct sealing is invisible but one of the most impactful investments in an older home.` },
+  { id:"hvac_replacement", name:"HVAC System Replacement (High-Efficiency)", tier:1, baseCost:7500, baseSavings:650, rebate:0, rebateNote:null, category:"hvac", excludedBy:["new_hvac"],
+    relevantIf:(d)=>(d.hvacAge==='old'||d.hvacAge==='very_old')&&!d.completed.includes('new_hvac'),
+    savingsMultiplier:(d)=>d.hvacAge==='very_old'?1.3:1.0,
+    why:(d)=>`Your <strong>${d.hvacAge==='very_old'?'20+ year old':'13–20 year old'} HVAC</strong> runs at ~8–10 SEER. Modern systems run 16–18 SEER. In DFW where AC runs 5+ months, this gap is enormous — and an aging system risks emergency replacement at peak season.` },
+  { id:"air_sealing", name:"Whole-Home Air Sealing", tier:1, baseCost:1200, baseSavings:240, rebate:100, rebateNote:"Utility rebate may apply", category:"envelope", excludedBy:["weatherstripping"],
+    relevantIf:(d)=>!d.completed.includes('weatherstripping')&&getEra(d.yearBuilt)!=='modern',
+    savingsMultiplier:(d)=>getEra(d.yearBuilt)==='pre1970'?1.4:1.0,
+    why:()=>`Air infiltration accounts for <strong>25–40% of heating and cooling loss</strong> in older DFW homes. Professional air sealing addresses dozens of invisible leak points — gaps around doors, windows, outlets, and pipe penetrations. Fast payback.` },
+  { id:"heat_pump_wh", name:"Heat Pump Water Heater", tier:1, baseCost:1200, baseSavings:300, rebate:0, rebateNote:"Check Oncor for current rebates", category:"water", excludedBy:["heat_pump_wh"],
+    relevantIf:(d)=>!d.completed.includes('heat_pump_wh'),
+    savingsMultiplier:()=>1.0,
+    why:()=>`Heat pump water heaters are <strong>3–4x more efficient</strong> than standard electric resistance — they move heat rather than generate it. Water heating is ~18% of a typical home energy bill. One of the best pure-ROI upgrades available.` },
+  { id:"smart_thermostat", name:"Smart Thermostat (Ecobee or Nest)", tier:2, baseCost:250, baseSavings:175, rebate:75, rebateNote:"Oncor $75 rebate — one of the best deals in DFW", category:"controls", excludedBy:["smart_thermostat"],
+    relevantIf:(d)=>!d.completed.includes('smart_thermostat'),
+    savingsMultiplier:(d)=>d.hvacAge==='old'||d.hvacAge==='very_old'?1.2:1.0,
+    why:()=>`With Oncor's $75 rebate, net cost is ~<strong>$175 — payback under a year</strong>. Smart thermostats learn your schedule, optimize pre-cooling before peak rate hours, and can be controlled remotely. If you do one thing from this list, do this first.` },
+  { id:"window_film", name:"Solar Window Film (West & South Facing)", tier:2, baseCost:600, baseSavings:180, rebate:0, rebateNote:null, category:"envelope", excludedBy:["window_film"],
+    relevantIf:(d)=>!d.completed.includes('window_film'),
+    savingsMultiplier:(d)=>d.windows==='single'?1.3:1.0,
+    why:(d)=>`${d.windows==='single'?'Your single-pane windows are especially vulnerable. ':''}West and south-facing DFW windows receive intense afternoon solar load May–October. Film blocks 40–70% of solar heat gain without replacing windows. Self-installable, fast payback.` },
+  { id:"led_lighting", name:"Full LED Lighting Retrofit", tier:2, baseCost:200, baseSavings:120, rebate:0, rebateNote:null, category:"lighting", excludedBy:["led_lighting"],
+    relevantIf:(d)=>!d.completed.includes('led_lighting'),
+    savingsMultiplier:()=>1.0,
+    why:()=>`LEDs use 75% less energy than incandescents and last 15–25x longer. A full retrofit costs under $200 and pays back in under 2 years. In DFW summers, LEDs also generate less heat — reducing your AC load as a secondary benefit.` },
+  { id:"door_seals", name:"Door Sweeps & Threshold Seals", tier:2, baseCost:80, baseSavings:55, rebate:0, rebateNote:null, category:"envelope", excludedBy:[],
+    relevantIf:()=>true, savingsMultiplier:()=>1.0,
+    why:()=>`Under $80, takes 30 minutes, immediate results. Door gaps are one of the most common and overlooked air infiltration sources. A great starting point that costs almost nothing.` },
+  { id:"ceiling_fans", name:"Ceiling Fan Optimization", tier:2, baseCost:100, baseSavings:60, rebate:0, rebateNote:null, category:"controls", excludedBy:[],
+    relevantIf:()=>true, savingsMultiplier:()=>1.0,
+    why:()=>`Properly directed ceiling fans allow a 4°F thermostat increase with no comfort loss. In DFW where 76°F feels like 72°F with a fan, this translates to real AC savings across the entire cooling season. Run counterclockwise in summer.` },
+  { id:"shade_trees", name:"Strategic Shade Trees (West & Southwest)", tier:3, baseCost:400, baseSavings:90, rebate:0, rebateNote:null, category:"natural", excludedBy:[],
+    relevantIf:()=>true, savingsMultiplier:()=>1.0,
+    why:()=>`3–4 trees on the west and southwest side reduce cooling load 10–15% once mature. Permanent, compounding benefit with zero recurring cost. DFW's afternoon summer sun from the west is brutal — shade is the most natural solution.` },
+  { id:"wind_shrubs", name:"Wind-Blocking Shrubs (North Side)", tier:3, baseCost:200, baseSavings:45, rebate:0, rebateNote:null, category:"natural", excludedBy:[],
+    relevantIf:(d)=>d.heating==='gas_furnace'||d.heating==='electric_resistance'||d.heating==='unknown',
+    savingsMultiplier:()=>1.0,
+    why:()=>`North-side shrubs create a windbreak that reduces cold air infiltration during DFW's winter cold snaps. A dense planting on the north face reduces heating load on the coldest nights of the year at minimal cost.` },
+  { id:"thermostat_habits", name:"Thermostat Setpoints & Schedule Optimization", tier:3, baseCost:0, baseSavings:120, rebate:0, rebateNote:null, category:"behavioral", excludedBy:[],
+    relevantIf:()=>true, savingsMultiplier:()=>1.0,
+    why:()=>`78°F when home, 85°F when away during DFW summers saves <strong>~$8–10 per degree per month</strong>. Pre-cooling before peak rate hours (3–7pm Oncor territory) reduces demand charges. Zero cost. Immediate impact.` },
+];
+
+const DFW_REBATES = [
+  { name:"Oncor Smart Thermostat Rebate", amount:"$75", desc:"Instant rebate on qualifying smart thermostat purchase." },
+  { name:"Oncor Insulation Rebate", amount:"Up to $200", desc:"Rebate for attic insulation upgrades meeting R-38 standard." },
+  { name:"Oncor Duct Sealing Rebate", amount:"Up to $150", desc:"Rebate for professional duct testing and sealing." },
+  { name:"TXU EnergyAid Program", amount:"Bill assistance", desc:"Bill payment assistance for qualifying customers." },
+  { name:"LIHEAP (Texas)", amount:"Up to $800/yr", desc:"Federal low-income home energy assistance. Income limits apply." },
+  { name:"Property Assessed Clean Energy (PACE)", amount:"Financing", desc:"Finance efficiency upgrades through your property tax bill. No upfront cost." },
+  { name:"Reliant Home Efficiency", amount:"Varies", desc:"Check Reliant's current rebate offerings for insulation and HVAC." },
+];
+
+// ════════════════════════════════════
+// ENGINE FUNCTIONS
+// ════════════════════════════════════
+function collectData() {
+  const completed = Array.from(document.querySelectorAll('#step3 .cb-item input[type=checkbox]:checked')).map(c => c.value);
+  const yearBuilt = parseInt(document.getElementById('yearBuilt').value) || 1985;
+  const sqft = parseInt(document.getElementById('sqft').value) || 2000;
+  const summerBill = parseFloat(document.getElementById('summerBill').value) || 0;
+  const winterBill = parseFloat(document.getElementById('winterBill').value) || 0;
+  const currentBill = parseFloat(document.getElementById('currentBill').value) || 220;
+  const annualBill = parseFloat(document.getElementById('annualBill').value) ||
+    (summerBill > 0 ? summerBill*3 + winterBill*3 + currentBill*6 : currentBill*12);
+  return {
+    zip: document.getElementById('zip').value || 'DFW',
+    yearBuilt, sqft,
+    homeType: document.getElementById('homeType').value,
+    floors: document.getElementById('floors').value,
+    provider: document.getElementById('provider').value,
+    summerBill, winterBill, currentBill, annualBill,
+    heating: document.getElementById('heating').value,
+    hvacAge: document.getElementById('hvacAge').value,
+    insulation: document.getElementById('insulation').value,
+    windows: document.getElementById('windows').value,
+    completed,
+  };
+}
+
+function getBenchmark(d) {
+  const annualBenchmark = d.sqft * DFW_BENCHMARKS.annual_per_sqft;
+  const overBenchmark = d.annualBill - annualBenchmark;
+  const overPct = annualBenchmark > 0 ? overBenchmark / annualBenchmark : 0;
+  return { annualBenchmark, overBenchmark, overPct };
+}
+
+function calcScore(d) {
+  let score = 50;
+  const eraScore = { pre1970:-15, e1970s:-10, e1980s:-5, e1990s:0, e2000s:8, e2010s:15, modern:20 };
+  score += eraScore[getEra(d.yearBuilt)] || 0;
+  score += d.completed.length * 4;
+  const { overPct } = getBenchmark(d);
+  if (overPct > 0.5) score -= 15;
+  else if (overPct > 0.25) score -= 8;
+  else if (overPct < 0) score += 10;
+  if (d.hvacAge === 'very_old') score -= 12;
+  else if (d.hvacAge === 'old') score -= 6;
+  else if (d.hvacAge === 'new') score += 8;
+  if (d.insulation === 'good') score += 10;
+  else if (d.insulation === 'poor') score -= 8;
+  return Math.max(12, Math.min(88, Math.round(score)));
+}
+
+function getRecommendations(d) {
+  return UPGRADES
+    .filter(u => {
+      if (u.excludedBy && d.completed.some(c => u.excludedBy.includes(c))) return false;
+      if (u.relevantIf && !u.relevantIf(d)) return false;
+      return true;
+    })
+    .map(u => {
+      const mult = u.savingsMultiplier ? u.savingsMultiplier(d) : 1;
+      const sqftFactor = d.sqft > 0 ? Math.min(1.5, Math.max(0.6, d.sqft/2000)) : 1;
+      const finalSavings = Math.round(u.baseSavings * mult * (['lighting','controls','behavioral'].includes(u.category) ? 1 : sqftFactor));
+      const finalCost = Math.round(u.baseCost * (u.tier===1 ? Math.min(1.4, Math.max(0.7, d.sqft/2000)) : 1));
+      const payback = finalCost > 0 ? (finalCost - (u.rebate||0)) / finalSavings : 0;
+      const roi10 = (finalSavings*10) - finalCost + (u.rebate||0);
+      return { ...u, adjustedSavings:finalSavings, adjustedCost:finalCost, adjustedPayback:payback, roi10 };
+    })
+    .sort((a,b) => a.tier !== b.tier ? a.tier - b.tier : b.adjustedSavings - a.adjustedSavings);
+}
+
+function generateReport() {
+  const d = collectData();
+  document.getElementById('step3').classList.remove('active');
+  document.getElementById('loading').classList.add('show');
+  setTimeout(() => {
+    document.getElementById('loading').classList.remove('show');
+    renderReport(d);
+    populateParticipationForm(d);
+    document.getElementById('report').style.display = 'block';
+    currentStep = 4;
+    for (let i=1;i<=4;i++) {
+      const dot = document.getElementById('dot'+i);
+      const line = document.getElementById('line'+i);
+      if(!dot) continue;
+      dot.classList.toggle('done', i<4);
+      dot.classList.toggle('active', i===4);
+      if(line) line.classList.toggle('done', i<4);
+    }
+    document.getElementById('engine-section').scrollIntoView({ behavior:'smooth', block:'start' });
+  }, 2200);
+}
+
+function renderReport(d) {
+  const recs = getRecommendations(d);
+  const { annualBenchmark, overBenchmark, overPct } = getBenchmark(d);
+  const totalSavings = Math.min(recs.reduce((s,r)=>s+r.adjustedSavings,0), 3500);
+  const score = calcScore(d);
+
+  document.getElementById('reportSubtitle').textContent =
+    `${d.yearBuilt} home · ${d.sqft ? d.sqft.toLocaleString()+' sq ft' : 'DFW'} · ZIP ${d.zip} · ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}`;
+
+  document.getElementById('scoreBar').innerHTML = `
+    <div class="score-item"><div class="score-label-r">Est. Annual Savings Potential</div><div class="score-value green">$${totalSavings.toLocaleString()}</div></div>
+    <div class="score-item"><div class="score-label-r">Upgrades Identified</div><div class="score-value sky">${recs.length}</div></div>
+    <div class="score-item"><div class="score-label-r">vs. DFW Benchmark</div><div class="score-value orange">${overPct>=0?'+':''}${Math.round(overPct*100)}%</div></div>
+    <div class="score-item"><div class="score-label-r">Fastest Payback</div><div class="score-value">${recs.length>0?recs.slice().sort((a,b)=>a.adjustedPayback-b.adjustedPayback)[0].adjustedPayback.toFixed(1)+' yrs':'—'}</div></div>
+  `;
+
+  const sc = score>=65?'#5CDB95':score>=45?'#4AADDC':'#F4A96A';
+  const sb = score>=65?'rgba(30,107,60,0.2)':score>=45?'rgba(74,173,220,0.15)':'rgba(224,123,57,0.15)';
+  document.getElementById('scoreRing').style.cssText = `background:${sb}; width:120px; height:120px; border-radius:50%; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; flex-direction:column;`;
+  document.getElementById('scoreNum').style.color = sc;
+  document.getElementById('scoreNum').textContent = score;
+  document.getElementById('scoreDesc').textContent = score>=65
+    ? "Your home is reasonably efficient. Targeted upgrades can push you further."
+    : score>=45
+    ? "Your home has meaningful efficiency opportunities. The upgrades below will have real impact."
+    : "Your home has significant efficiency gaps — common for its age in DFW. The savings potential is substantial.";
+
+  const ctxLines = [];
+  if (d.annualBill>0&&annualBenchmark>0) {
+    if (overPct>0.15) ctxLines.push(`Your estimated annual energy spend of <strong>$${Math.round(d.annualBill).toLocaleString()}</strong> is approximately <strong>${Math.round(overPct*100)}% above the DFW benchmark</strong> for a home your size ($${Math.round(annualBenchmark).toLocaleString()}/yr). That gap — <strong>$${Math.round(overBenchmark).toLocaleString()}/yr</strong> — is your addressable savings opportunity.`);
+    else if (overPct<-0.05) ctxLines.push(`Your energy spend is <strong>below the DFW benchmark</strong> for a home your size — you're already doing well. The upgrades below will push your efficiency further.`);
+    else ctxLines.push(`Your energy spend is <strong>near the DFW benchmark</strong> for a home your size. Targeted upgrades can still reduce your bill and protect against future rate increases.`);
+  }
+  if (d.yearBuilt&&d.yearBuilt<2000) {
+    const info = INSULATION_BY_ERA[getEra(d.yearBuilt)];
+    ctxLines.push(` Built to <strong>${info.label}</strong> standards — below what DFW's climate demands today.`);
+  }
+  document.getElementById('billContext').innerHTML = ctxLines.join('');
+
+  const t1=recs.filter(r=>r.tier===1), t2=recs.filter(r=>r.tier===2), t3=recs.filter(r=>r.tier===3);
+  let html='', rank=1;
+  [
+    {recs:t1,cls:'t1',badge:'Tier 1 — Professional Installation',title:'High-Impact Upgrades'},
+    {recs:t2,cls:'t2',badge:'Tier 2 — DIY & Self-Install',title:'Quick Wins'},
+    {recs:t3,cls:'t3',badge:'Tier 3 — Free & Natural',title:'No-Cost Actions'},
+  ].forEach(({recs:tr,cls,badge,title})=>{
+    if(!tr.length) return;
+    html+=`<div class="tier-section"><div class="tier-header ${cls}"><div><div class="tier-badge">${badge}</div><div class="tier-title">${title}</div></div></div>`;
+    tr.forEach(r=>{
+      const why = r.why ? r.why(d) : '';
+      html+=`<div class="rec-card">
+        <div class="rec-top">
+          <div class="rec-rank">${rank++}</div>
+          <div class="rec-name">${r.name}</div>
+          <div class="rec-savings"><div class="rec-savings-val">$${r.adjustedSavings.toLocaleString()}/yr</div><div class="rec-savings-label">est. annual savings</div></div>
+        </div>
+        <div class="rec-meta">
+          ${r.adjustedCost>0?`<span class="rec-pill pill-cost">~$${r.adjustedCost.toLocaleString()} installed</span>`:'<span class="rec-pill pill-cost">Free</span>'}
+          ${r.adjustedPayback>0?`<span class="rec-pill pill-payback">${r.adjustedPayback.toFixed(1)}yr payback</span>`:'<span class="rec-pill pill-payback">Immediate</span>'}
+          ${r.rebate?`<span class="rec-pill pill-rebate">$${r.rebate} rebate available</span>`:''}
+          ${r.roi10>0?`<span class="rec-pill pill-roi">$${r.roi10.toLocaleString()} 10-yr return</span>`:''}
+        </div>
+        <div class="rec-why">${why}</div>
+      </div>`;
+    });
+    html+='</div>';
+  });
+  document.getElementById('recommendations').innerHTML = html;
+
+  renderGreenSolutions(d);
+  renderRebatesTab();
+  // legacy rebateList no longer used
+  // document.getElementById('rebateList').innerHTML = DFW_REBATES.map(r=>`
+    <div style="display:flex;align-items:flex-start;gap:14px;padding:13px 0;border-bottom:1px solid rgba(74,173,220,0.1);">
+      <div style="background:rgba(30,107,60,0.2);color:#5CDB95;font-weight:700;font-size:0.75rem;padding:3px 10px;border-radius:100px;white-space:nowrap;margin-top:2px;">${r.amount}</div>
+      <div><div style="font-weight:600;font-size:0.9rem;color:var(--white);margin-bottom:2px;">${r.name}</div><div style="font-size:0.82rem;color:var(--text-light);">${r.desc}</div></div>
+    </div>`).join('');
+  // */
+
+  const top=recs[0];
+  if(top) document.getElementById('nextStep').innerHTML =
+    `Based on your home profile, your highest-priority action is <strong style="color:white;">${top.name}</strong> — estimated $${top.adjustedSavings.toLocaleString()}/year in savings with a ${top.adjustedPayback.toFixed(1)}-year payback${top.rebate
